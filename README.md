@@ -7,7 +7,11 @@ Compétition : https://www.kaggle.com/competitions/generalist-gaming-agent
 
 | Chemin | Contenu |
 |---|---|
-| `gga_agent/` | L'agent : `policy.py` (classe `Agent` chargée par le serveur), `backend.py` (modèle), `vision.py` (recadrage du jeu, détection de changement), `prompts.py` |
+| `stack/` | **Agent principal** : le notebook public à 0,399 découpé en fichiers (cellules, modules `o1/`, solveurs `solvers/`), voir `CREDITS.md` |
+| `upstream/` | Copie d'origine, inchangée, de ce notebook public |
+| `notebooks/stack_submission.ipynb` | Notebook à soumettre, reconstruit depuis `stack/` par `tools/nbsplit.py` |
+| `tools/play_local.sh` | Joue un jeu d'exemple en local (sans score) |
+| `gga_agent/` | Première base, tirée du starter Gemma (gardée pour comparaison). L'agent : `policy.py` (classe `Agent` chargée par le serveur), `backend.py` (modèle), `vision.py` (recadrage du jeu, détection de changement), `prompts.py` |
 | `notebooks/build.py` | Génère `notebooks/gga_submission.ipynb` à partir de `gga_agent/` |
 | `notebooks/gga_submission.ipynb` | Le notebook à soumettre sur Kaggle (généré, ne pas modifier à la main) |
 | `tests/` | Tests sans GPU, avec un faux modèle |
@@ -19,9 +23,17 @@ Compétition : https://www.kaggle.com/competitions/generalist-gaming-agent
 pip install pillow numpy pytest
 python -m pytest -q
 python notebooks/build.py      # après chaque modification de gga_agent/
+python tools/nbsplit.py build stack notebooks/stack_submission.ipynb   # après chaque modification de stack/
 ```
 
-## Soumettre (à faire par le titulaire du compte Kaggle)
+## Soumettre l'agent principal (à faire par le titulaire du compte Kaggle)
+
+1. Ouvrir le [notebook public](https://www.kaggle.com/code/kindasomethin/gga-0-399-thinking-coach-fast-actor-turn-mode) et cliquer sur « Copy & Edit » : Kaggle attache alors automatiquement toutes ses entrées (modèle Qwen, wheels SGLang, cache).
+2. Dans la copie : File > Import Notebook, puis choisir `notebooks/stack_submission.ipynb` du dépôt.
+3. Vérifier : accélérateur RTX Pro 6000, internet désactivé.
+4. « Save Version » (Save & Run All), puis « Submit to Competition » depuis la version. Le score arrive environ 6 h plus tard.
+
+## Soumettre la base Gemma (`gga_agent/`)
 
 1. Accepter les règles de la compétition (« Join Competition »).
 2. Créer un notebook Kaggle à partir de `notebooks/gga_submission.ipynb` (File > Import Notebook).
