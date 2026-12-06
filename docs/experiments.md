@@ -7,7 +7,8 @@ Moyenne sur les 12 jeux cachés ≈ (16 × score − 4) / 12. Le classement fina
 |---|---|---|---|---|
 | 2026-12-05 | référence (notebook public, inchangé) | — | 0,350 | 0,133 |
 | — | même code, soumis par son auteur | — | 0,399 et 0,415 | 0,199 et 0,220 |
-| à soumettre ×2 | A : coach glouton | échantillonnage du coach : température 0,6 → 0 (décodage glouton) | | |
+| 2026-12-06 | A : coach glouton (cellule ajoutée au notebook public) | échantillonnage du coach : température 0,6 → 0 | 0,341 | 0,121 |
+| à soumettre | A, même version resoumise | test de reproductibilité | | |
 
 ## A : coach glouton
 Hypothèse : le même code a donné 0,350, 0,399 et 0,415. Le coach, qui pilote seul les jeux au tour par tour
