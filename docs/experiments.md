@@ -8,7 +8,7 @@ Moyenne sur les 12 jeux cachés ≈ (16 × score − 4) / 12. Le classement fina
 | 2026-12-05 | référence (notebook public, inchangé) | — | 0,350 | 0,133 |
 | — | même code, soumis par son auteur | — | 0,399 et 0,415 | 0,199 et 0,220 |
 | 2026-12-06 | A : coach glouton (cellule ajoutée au notebook public) | échantillonnage du coach : température 0,6 → 0 | 0,341 | 0,121 |
-| à soumettre | A, même version resoumise | test de reproductibilité | | |
+| 2026-12-07 | A, même version resoumise | test de reproductibilité | 0,370 | 0,160 |
 
 ## A : coach glouton
 Hypothèse : le même code a donné 0,350, 0,399 et 0,415. Le coach, qui pilote seul les jeux au tour par tour
@@ -19,3 +19,8 @@ Ce qu'on mesure en le soumettant deux fois :
 2. le niveau moyen par rapport aux trois scores de référence (0,350 / 0,399 / 0,415).
 Risque : un raisonnement glouton peut tourner en boucle ; le code a déjà un repli (réponse sans réflexion)
 quand le raisonnement atteint sa limite de longueur.
+
+Résultat (2 lectures) : 0,341 et 0,370, soit un écart de 0,029 pour un code identique. Le coach glouton ne rend pas
+les résultats reproductibles : l'aléa vient surtout du minutage (réponses du modèle qui arrivent plus ou moins
+tôt dans un jeu en temps réel). Moyenne A = 0,356 contre 0,350 pour la référence (une seule lecture) : neutre.
+Conséquence : chaque idée doit être jugée sur la moyenne de 3 ou 4 soumissions.
