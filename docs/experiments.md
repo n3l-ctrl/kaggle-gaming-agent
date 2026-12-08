@@ -12,6 +12,8 @@ Moyenne sur les 12 jeux cachés ≈ (16 × score − 4) / 12. Le classement fina
 | 2026-12-07 | A, 3e lecture | — | 0,327 | 0,103 |
 | 2026-12-07 | base ozertuu « GGA Agent 0.429+ » v21 (fork inchangé) | autre notebook public (affiché 0,429) | 0,360 | 0,147 |
 | 2026-12-08 | base ozertuu, 2e lecture | — | 0,366 | 0,155 |
+| 2026-12-08 | B : images 768 px (base ozertuu) | `IMG_SIDE` 1024 → 768 | 0,367 | 0,156 |
+| 2026-12-08 | B, 2e lecture | — | 0,367 | 0,156 |
 
 ## A : coach glouton
 Hypothèse : le même code a donné 0,350, 0,399 et 0,415. Le coach, qui pilote seul les jeux au tour par tour
@@ -44,3 +46,7 @@ Hypothèse : l'auteur de la base a mesuré qu'un joueur parfait perd l'essentiel
 Risque : détails fins perdus (petits objets, texte de l'interface).
 Changement : une cellule `IMG_SIDE = 768` juste avant « 6. Submit » dans notre copie (umann3l/gga-agent-0-351, version 3).
 À comparer à la base ozertuu : 0,360 / 0,366 (moyenne 0,363).
+
+Résultat (2 lectures) : 0,367 et 0,367, moyenne 0,367 contre 0,363 pour la base. Neutre (+0,004, dans le bruit).
+Des images plus petites ne coûtent rien, mais ne font pas gagner : la taille de l'image n'est pas ce qui ralentit
+les réponses. On garde 768 (aussi bon, un peu moins cher) et on cherche ailleurs.
