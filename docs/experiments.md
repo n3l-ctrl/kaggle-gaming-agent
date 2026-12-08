@@ -10,6 +10,8 @@ Moyenne sur les 12 jeux cachés ≈ (16 × score − 4) / 12. Le classement fina
 | 2026-12-06 | A : coach glouton (cellule ajoutée au notebook public) | échantillonnage du coach : température 0,6 → 0 | 0,341 | 0,121 |
 | 2026-12-07 | A, même version resoumise | test de reproductibilité | 0,370 | 0,160 |
 | 2026-12-07 | A, 3e lecture | — | 0,327 | 0,103 |
+| 2026-12-07 | base ozertuu « GGA Agent 0.429+ » v21 (fork inchangé) | autre notebook public (affiché 0,429) | 0,360 | 0,147 |
+| 2026-12-08 | base ozertuu, 2e lecture | — | 0,366 | 0,155 |
 
 ## A : coach glouton
 Hypothèse : le même code a donné 0,350, 0,399 et 0,415. Le coach, qui pilote seul les jeux au tour par tour
@@ -27,3 +29,9 @@ tôt dans un jeu en temps réel). Moyenne A = 0,356 contre 0,350 pour la référ
 Conséquence : chaque idée doit être jugée sur la moyenne de 3 ou 4 soumissions.
 
 Après 3 lectures : A = 0,341 / 0,370 / 0,327, moyenne 0,346, écart-type 0,022. Identique à la référence (0,350).
+
+## Base ozertuu (notebook public affiché 0,429)
+Fork inchangé de « GGA Agent 0.429+ » (ozertuu, version 21), deux lectures : 0,360 et 0,366, moyenne 0,363.
+C'est 0,017 au-dessus de A (0,346) et les deux lectures dépassent la moyenne de A, mais l'écart reste
+dans le bruit d'une lecture (±0,025). Le 0,429 affiché est un tirage favorable de l'auteur.
+Décision : on garde ozertuu comme base pour la suite (meilleur niveau mesuré, pas de raison de revenir en arrière).
