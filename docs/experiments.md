@@ -35,3 +35,12 @@ Fork inchangé de « GGA Agent 0.429+ » (ozertuu, version 21), deux lectures : 
 C'est 0,017 au-dessus de A (0,346) et les deux lectures dépassent la moyenne de A, mais l'écart reste
 dans le bruit d'une lecture (±0,025). Le 0,429 affiché est un tirage favorable de l'auteur.
 Décision : on garde ozertuu comme base pour la suite (meilleur niveau mesuré, pas de raison de revenir en arrière).
+
+## B : images de 768 px (base ozertuu)
+Hypothèse : l'auteur de la base a mesuré qu'un joueur parfait perd l'essentiel de son score dès 0,4 s de retard
+(0,825 à 0 s, 0,259 à 0,4 s). La capture envoyée au modèle (acteur et coach) fait 1024 px de côté
+(`IMG_SIDE`, utilisé par `_view` : recadrage sur la zone de jeu, agrandissement jusqu'à 448 px, puis réduction à
+`IMG_SIDE`). À 768 px, environ 44 % de jetons d'image en moins, donc des réponses plus rapides.
+Risque : détails fins perdus (petits objets, texte de l'interface).
+Changement : une cellule `IMG_SIDE = 768` juste avant « 6. Submit » dans notre copie (umann3l/gga-agent-0-351, version 3).
+À comparer à la base ozertuu : 0,360 / 0,366 (moyenne 0,363).
