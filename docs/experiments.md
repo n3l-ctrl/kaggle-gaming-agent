@@ -14,6 +14,8 @@ Moyenne sur les 12 jeux cachés ≈ (16 × score − 4) / 12. Le classement fina
 | 2026-12-08 | base ozertuu, 2e lecture | — | 0,366 | 0,155 |
 | 2026-12-08 | B : images 768 px (base ozertuu) | `IMG_SIDE` 1024 → 768 | 0,367 | 0,156 |
 | 2026-12-08 | B, 2e lecture | — | 0,367 | 0,156 |
+| 2026-12-09 | C : coach 800 jetons (base B) | `COACH_THINK` 2000 → 800 | 0,368 | 0,157 |
+| 2026-12-09 | C, 2e lecture | — | 0,350 | 0,133 |
 
 ## A : coach glouton
 Hypothèse : le même code a donné 0,350, 0,399 et 0,415. Le coach, qui pilote seul les jeux au tour par tour
@@ -58,3 +60,6 @@ partagent le GPU. Avec 800 jetons, le coach occupe moins le GPU (l'acteur répon
 plus tôt, donc moins périmés. Risque : des plans moins bons dans les jeux au tour par tour, que le coach pilote seul.
 Changement : `COACH_THINK = 800` ajouté à la cellule de B (umann3l/gga-agent-0-351, version 4).
 À comparer à B : 0,367 / 0,367.
+
+Résultat (2 lectures) : 0,368 et 0,350, moyenne 0,359 contre 0,367 pour B. Neutre ou légèrement négatif
+(dans le bruit). On garde B (coach à 2000 jetons) comme base.
