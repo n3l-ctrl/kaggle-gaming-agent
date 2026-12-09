@@ -50,3 +50,11 @@ Changement : une cellule `IMG_SIDE = 768` juste avant « 6. Submit » dans notre
 Résultat (2 lectures) : 0,367 et 0,367, moyenne 0,367 contre 0,363 pour la base. Neutre (+0,004, dans le bruit).
 Des images plus petites ne coûtent rien, mais ne font pas gagner : la taille de l'image n'est pas ce qui ralentit
 les réponses. On garde 768 (aussi bon, un peu moins cher) et on cherche ailleurs.
+
+## C : coach qui réfléchit moins (base B)
+Hypothèse : le serveur du modèle traite 2 requêtes à la fois (`MAXREQ=2`). Le coach, en arrière-plan, réfléchit
+jusqu'à 2000 jetons (`COACH_THINK`) à chaque appel, pendant que l'acteur doit répondre en temps réel : les deux se
+partagent le GPU. Avec 800 jetons, le coach occupe moins le GPU (l'acteur répond plus vite) et ses conseils arrivent
+plus tôt, donc moins périmés. Risque : des plans moins bons dans les jeux au tour par tour, que le coach pilote seul.
+Changement : `COACH_THINK = 800` ajouté à la cellule de B (umann3l/gga-agent-0-351, version 4).
+À comparer à B : 0,367 / 0,367.
