@@ -63,3 +63,13 @@ Changement : `COACH_THINK = 800` ajouté à la cellule de B (umann3l/gga-agent-0
 
 Résultat (2 lectures) : 0,368 et 0,350, moyenne 0,359 contre 0,367 pour B. Neutre ou légèrement négatif
 (dans le bruit). On garde B (coach à 2000 jetons) comme base.
+
+## Banc d'essai (décidé le 2026-12-10)
+Le bruit d'une lecture du classement (±0,03) cache les petits gains. Le banc joue notre agent, en privé, sur les
+jeux du dataset public alexchilton/gga-open-jam-games-test-set (25 jeux non triviaux avec score, 2 min chacun),
+pendant l'exécution de sauvegarde d'un notebook Kaggle : aucune soumission utilisée.
+- Code : `bench/bench_cell.py` (collé en une ligne, `bench/bench_cell_oneline.txt`, après la cellule « 6. Submit »).
+- Le harnais charge un fichier agent dans un autre processus ; notre agent vit dans le notebook (modèle, coach),
+  donc le fichier agent est un relais HTTP vers l'agent du notebook (testé en local sur off_line : 89 coups relayés).
+- Notebook : umann3l/fork-of-gga-agent-0-351 (copie de B), version « Bench 1 - B x2 (noise) » : B joué deux fois
+  pour mesurer le bruit du banc lui-même.
