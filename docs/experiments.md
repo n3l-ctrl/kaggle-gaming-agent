@@ -105,3 +105,13 @@ Résultat Bench 2 (4 h 47 de jeu) :
 
 ### Bench 3 (lancé le 2026-12-10 ~17:15 UTC) : COACH_THINK 2000 (A) contre 3500 (B)
 - Même protocole que le Bench 2 (15 jeux, ABBAABBA). Hypothèse : moins de réflexion nuit, donc plus pourrait aider.
+
+Résultat Bench 3 (4 h 45 de jeu) :
+| Passage | A1 | B1 | B2 | A2 | A3 | B3 | B4 | A4 |
+|---|---|---|---|---|---|---|---|---|
+| Moyenne | 0,735 | 0,727 | 0,609 | 0,699 | 0,587 | 0,694 | 0,733 | 0,619 |
+
+- A (2000) 0,660 ; B (3500) 0,691 ; B-A = +0,031, erreur type 0,049 : pas concluant.
+- La moyenne de A est stable d'un run à l'autre (0,657 au Bench 2, 0,660 au Bench 3), mais les passages varient de 0,59 à 0,74.
+- Plus gros gains avec 3500 : pulse (0,56 → 0,98), reverse_ground_battle (0,49 → 0,75), bridge_the_gap (0,42 → 0,67) ; pertes : captain_katamov (0,78 → 0,42), lazer_car (0,77 → 0,54).
+- Tendance cohérente avec le Bench 2 (plus de réflexion = mieux), à confirmer avec un 2e run identique avant toute soumission.
