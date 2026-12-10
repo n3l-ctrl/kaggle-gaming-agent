@@ -73,3 +73,16 @@ pendant l'exécution de sauvegarde d'un notebook Kaggle : aucune soumission util
   donc le fichier agent est un relais HTTP vers l'agent du notebook (testé en local sur off_line : 89 coups relayés).
 - Notebook : umann3l/fork-of-gga-agent-0-351 (copie de B), version « Bench 1 - B x2 (noise) » : B joué deux fois
   pour mesurer le bruit du banc lui-même.
+
+### Bench 1 : B joué deux fois (2026-12-10, ~2 h 08 de calcul)
+| Passage | Moyenne (25 jeux, 2 min) |
+|---|---|
+| B_run1 | 0,653 |
+| B_run2 | 0,745 |
+
+- Même agent, écart de 0,09 entre deux passages : un passage du banc est aussi bruité qu'une lecture du classement.
+- Écart-type par jeu entre passages ≈ 0,25 ; écart-type d'une moyenne d'un passage ≈ 0,05.
+- 11 jeux donnent le même score aux deux passages (souvent 1,0 ou 0,0) : ils n'apportent aucune information.
+- Le bruit vient surtout de jeux en tout-ou-rien (backspace_figadore, super_section : 0 puis 1).
+- Conclusion : le banc fonctionne, mais il faut le rendre plus précis avant de juger des idées :
+  garder les ~14 jeux informatifs, jouer A et B en alternance dans la même exécution, plusieurs passages chacun.
