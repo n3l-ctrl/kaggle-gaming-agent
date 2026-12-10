@@ -81,9 +81,15 @@ class Agent:
 ''' % BENCH_PORT
 
 
+# Bench 1 (B played twice) gave these 10 games the same score both times: they carry no signal.
+BENCH_SKIP = {'cat_out', 'dive_and_pick', 'gauntlet_13c', 'hyperspace', 'off_line', 'radius_raid',
+              'rainbow_dash', 'roads', 'sopwith_back', 'stay_off_the_line'}
+
+
 def bench_games(work):
     meta = json.loads((work / 'data/extra_games/games_extra.json').read_text())['games']
-    return sorted(g for g, v in meta.items() if v.get('scoring') and not v.get('trivial')), meta
+    games = sorted(g for g, v in meta.items() if v.get('scoring') and not v.get('trivial'))
+    return [g for g in games if g not in BENCH_SKIP], meta
 
 
 def bench_pass(work, tag, games, meta):
@@ -134,4 +140,33 @@ def run_bench(variants):
             for r in results))
     print('MEAN'.ljust(26) + ''.join(f"{r['mean']:.4f}".rjust(13) for r in results), flush=True)
     srv.shutdown()
+    return results
+
+
+def run_ab(setup_a, setup_b, order='ABBAABBA'):
+    """Paired comparison: interleave A and B passes (ABBA against drift), then per-game means and
+    the mean B-A difference with its standard error over (game, round) pairs."""
+    setups = {'A': setup_a, 'B': setup_b}
+    count = {'A': 0, 'B': 0}
+    variants = []
+    for v in order:
+        count[v] += 1
+        variants.append((f'{v}{count[v]}', setups[v]))
+    results = run_bench(variants)
+    games = list(results[0]['per_game'])
+    by = {'A': [r for r in results if r['tag'][0] == 'A'], 'B': [r for r in results if r['tag'][0] == 'B']}
+    n = min(len(by['A']), len(by['B']))
+    diffs = []
+    print('\n[bench] A/B per game (mean over passes):')
+    for g in games:
+        a = [r['per_game'][g]['norm'] or 0.0 for r in by['A']]
+        b = [r['per_game'][g]['norm'] or 0.0 for r in by['B']]
+        diffs += [y - x for x, y in zip(a[:n], b[:n])]
+        print(g.ljust(26) + f'{statistics.mean(a):.3f}'.rjust(8) + f'{statistics.mean(b):.3f}'.rjust(8))
+    ma = statistics.mean(r['mean'] for r in by['A'])
+    mb = statistics.mean(r['mean'] for r in by['B'])
+    pass_d = [rb['mean'] - ra['mean'] for ra, rb in zip(by['A'], by['B'])]
+    se = statistics.stdev(pass_d) / len(pass_d) ** 0.5 if len(pass_d) > 1 else float('nan')
+    print(f'[bench] A mean {ma:.4f}  B mean {mb:.4f}  B-A {mb - ma:+.4f}  (se over passes {se:.4f}, '
+          f'{n} pairs, pass diffs {[round(d, 3) for d in pass_d]})', flush=True)
     return results

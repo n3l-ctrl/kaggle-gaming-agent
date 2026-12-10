@@ -86,3 +86,9 @@ pendant l'exécution de sauvegarde d'un notebook Kaggle : aucune soumission util
 - Le bruit vient surtout de jeux en tout-ou-rien (backspace_figadore, super_section : 0 puis 1).
 - Conclusion : le banc fonctionne, mais il faut le rendre plus précis avant de juger des idées :
   garder les ~14 jeux informatifs, jouer A et B en alternance dans la même exécution, plusieurs passages chacun.
+
+### Bench 2 (lancé le 2026-12-10 ~11:58 UTC) : COACH_THINK 2000 (A) contre 800 (B)
+- 15 jeux informatifs (les 10 jeux identiques au Bench 1 sont retirés), 2 min par jeu.
+- Ordre des passages ABBAABBA (compense une dérive pendant l'exécution), 4 passages par variante.
+- Sortie : moyenne A, moyenne B, écart B-A et son erreur type sur les 4 paires de passages.
+- Choix de C (800) : le classement l'a jugé neutre (0,359 contre 0,367) ; on calibre le banc sur un cas connu.
