@@ -92,3 +92,13 @@ pendant l'exécution de sauvegarde d'un notebook Kaggle : aucune soumission util
 - Ordre des passages ABBAABBA (compense une dérive pendant l'exécution), 4 passages par variante.
 - Sortie : moyenne A, moyenne B, écart B-A et son erreur type sur les 4 paires de passages.
 - Choix de C (800) : le classement l'a jugé neutre (0,359 contre 0,367) ; on calibre le banc sur un cas connu.
+
+Résultat Bench 2 (4 h 47 de jeu) :
+| Passage | A1 | B1 | B2 | A2 | A3 | B3 | B4 | A4 |
+|---|---|---|---|---|---|---|---|---|
+| Moyenne | 0,638 | 0,598 | 0,669 | 0,667 | 0,690 | 0,576 | 0,633 | 0,634 |
+
+- A (2000) 0,657 ; B (800) 0,619 ; B-A = -0,038, erreur type 0,027 (1,4 erreur type : tendance, pas une preuve).
+- Même sens que le classement (C : 0,359 contre 0,367). Le banc penche du bon côté sur le cas connu.
+- Bruit d'un passage de 15 jeux ≈ 0,03 (au lieu de 0,05 au Bench 1) ; un run de 4 paires sépare des écarts d'environ 0,06 ou plus.
+- Plus grosses pertes avec 800 : falling_down (0,42 → 0,00), super_section (1,00 → 0,75), pulse (0,98 → 0,86).
