@@ -102,3 +102,6 @@ Résultat Bench 2 (4 h 47 de jeu) :
 - Même sens que le classement (C : 0,359 contre 0,367). Le banc penche du bon côté sur le cas connu.
 - Bruit d'un passage de 15 jeux ≈ 0,03 (au lieu de 0,05 au Bench 1) ; un run de 4 paires sépare des écarts d'environ 0,06 ou plus.
 - Plus grosses pertes avec 800 : falling_down (0,42 → 0,00), super_section (1,00 → 0,75), pulse (0,98 → 0,86).
+
+### Bench 3 (lancé le 2026-12-10 ~17:15 UTC) : COACH_THINK 2000 (A) contre 3500 (B)
+- Même protocole que le Bench 2 (15 jeux, ABBAABBA). Hypothèse : moins de réflexion nuit, donc plus pourrait aider.
