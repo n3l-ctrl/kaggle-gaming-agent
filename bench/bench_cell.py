@@ -39,6 +39,24 @@ def _bench_setup():
     return work
 
 
+DIAG = {'dir': None, 'n': 0, 'every': 10}
+
+
+def _diag_record(obs, action):
+    d = DIAG['dir']
+    if d is None:
+        return
+    DIAG['n'] += 1
+    n = DIAG['n']
+    if n == 1:
+        (d / 'info.txt').write_text(repr(getattr(obs, 'info', {}))[:6000])
+    if n % DIAG['every'] == 1 and getattr(obs, 'frames', None):
+        (d / f'{n:05d}.jpg').write_bytes(obs.frames[-1][1])
+    rem = (getattr(obs, 'info', {}) or {}).get('remaining_s')
+    with open(d / 'actions.txt', 'a') as f:
+        f.write(f'{n}\t{rem}\t{repr(action)[:400]}\n')
+
+
 class _BenchHandler(http.server.BaseHTTPRequestHandler):
     agent = None
 
@@ -54,7 +72,12 @@ class _BenchHandler(http.server.BaseHTTPRequestHandler):
                 out = ('ok', None)
             else:
                 obs, tools, kw = pickle.loads(body)
-                out = ('ok', _BenchHandler.agent.step(obs, tools))
+                act = _BenchHandler.agent.step(obs, tools)
+                try:
+                    _diag_record(obs, act)
+                except Exception as exc:
+                    print('[diag] record failed', exc, flush=True)
+                out = ('ok', act)
         except Exception as exc:
             out = ('err', f'{type(exc).__name__}: {exc}\n{traceback.format_exc()[-1500:]}')
         data = pickle.dumps(out)
@@ -170,3 +193,53 @@ def run_ab(setup_a, setup_b, order='ABBAABBA'):
     print(f'[bench] A mean {ma:.4f}  B mean {mb:.4f}  B-A {mb - ma:+.4f}  (se over passes {se:.4f}, '
           f'{n} pairs, pass diffs {[round(d, 3) for d in pass_d]})', flush=True)
     return results
+
+
+def _contact_sheet(d, cols=6, side=320):
+    from PIL import Image
+    shots = sorted(d.glob('*.jpg'))
+    if not shots:
+        return
+    step = max(1, len(shots) // 36)
+    shots = shots[::step][:36]
+    ims = []
+    for p in shots:
+        im = Image.open(p).convert('RGB')
+        im.thumbnail((side, side))
+        ims.append((p.stem, im))
+    h = max(im.height for _, im in ims) + 18
+    rows = (len(ims) + cols - 1) // cols
+    sheet = Image.new('RGB', (cols * side, rows * h), 'white')
+    from PIL import ImageDraw
+    dr = ImageDraw.Draw(sheet)
+    for i, (name, im) in enumerate(ims):
+        x, y = (i % cols) * side, (i // cols) * h
+        sheet.paste(im, (x, y + 18))
+        dr.text((x + 4, y + 2), f'step {int(name)}', fill='black')
+    sheet.save(d.parent / f'{d.name}.png')
+
+
+def run_diag(games):
+    """Play each game once and keep, per game, a frame every DIAG['every'] steps, every action
+    and the game brief in /kaggle/working/diag/<game>/, plus a contact sheet <game>.png."""
+    work = _bench_setup()
+    Path('/tmp/bench_proxy_agent.py').write_text(PROXY)
+    srv = http.server.HTTPServer(('127.0.0.1', BENCH_PORT), _BenchHandler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    _, meta = bench_games(work)
+    root = Path('/kaggle/working/diag')
+    out = []
+    for g in games:
+        d = root / g
+        d.mkdir(parents=True, exist_ok=True)
+        DIAG.update(dir=d, n=0)
+        _BenchHandler.agent = None
+        out.append(bench_pass(work, f'D_{g}', [g], meta))
+        DIAG['dir'] = None
+        try:
+            _contact_sheet(d)
+        except Exception as exc:
+            print('[diag] sheet failed', g, exc, flush=True)
+        print(f'[diag] {g}: {DIAG["n"]} steps, score {out[-1]["mean"]:.3f}', flush=True)
+    srv.shutdown()
+    return out

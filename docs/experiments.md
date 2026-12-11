@@ -125,3 +125,8 @@ Résultat Bench 3 (4 h 45 de jeu) :
 - Bench 3 + Bench 4 (8 paires) : B-A = +0,012, erreur type 0,028 : aucun effet mesurable. On garde 2000, pas de soumission.
 - A est très stable sur 3 runs (0,657 / 0,660 / 0,661) : le banc mesure bien le niveau moyen.
 - Conclusion : le réglage de la réflexion du coach est épuisé (800 nuit un peu, au-delà de 2000 rien ne change).
+
+## Diagnostic des jeux ratés (lancé le 2026-12-11 ~16:30 UTC)
+`run_diag` joue chaque jeu une fois et garde, par jeu, une capture tous les 10 coups, toutes les actions et la
+description du jeu dans /kaggle/working/diag/<jeu>/, plus une planche contact <jeu>.png.
+Jeux : falling_down, glitched_15, terraform, hyperspace, sopwith_back (Notebook version 5 « Diag 1 »).
