@@ -158,3 +158,11 @@ Pistes de correction de fond, par ordre coût/gain :
 - Relance : si les contrôles disent comment recommencer, on le fait quand le coach lit un écran de fin / menu et que
   l'écran est figé 2 s (ou, pour une relance au clic, figé 6 s).
 - Testé en local sur des textes de contrôles réels (falling_down, glitched_15, jeux d'exemple) et avec un faux agent.
+| Passage | A1 | B1 | B2 | A2 | A3 | B3 | B4 | A4 |
+|---|---|---|---|---|---|---|---|---|
+| Moyenne | 0,665 | 0,634 | 0,635 | 0,649 | 0,599 | 0,636 | 0,651 | 0,674 |
+
+- Sans correction 0,647 ; avec 0,639 ; B-A = -0,008, erreur type 0,015 : pas de gain mesurable.
+- Les jeux visés ne s'améliorent pas (falling_down 0,28 → 0,03 ; glitched_15 0,25 → 0,06 ; terraform 0,45 → 0,14),
+  d'autres montent (pulse 0,59 → 1,00 ; reverse_ground_battle 0,54 → 0,80). Par jeu, 4 passages restent très bruités.
+- Décision : on n'adopte pas la correction A (RULES_FIX = False par défaut pour la suite), pas de soumission.
