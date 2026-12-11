@@ -166,3 +166,6 @@ Pistes de correction de fond, par ordre coût/gain :
 - Les jeux visés ne s'améliorent pas (falling_down 0,28 → 0,03 ; glitched_15 0,25 → 0,06 ; terraform 0,45 → 0,14),
   d'autres montent (pulse 0,59 → 1,00 ; reverse_ground_battle 0,54 → 0,80). Par jeu, 4 passages restent très bruités.
 - Décision : on n'adopte pas la correction A (RULES_FIX = False par défaut pour la suite), pas de soumission.
+
+### Bench 6 (lancé le 2026-12-11 ~23:15 UTC) : correction B « enchaîner 3 à 8 coups au tour par tour » off (A) / on (B)
+- Code : `patches/turns_fix.py` (cellule après celle de la correction A ; RULES_FIX = False dans les deux variantes).
