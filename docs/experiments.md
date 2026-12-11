@@ -150,3 +150,11 @@ Pistes de correction de fond, par ordre coût/gain :
 - A. Lire `info['controls']` : sauter l'étape de départ si le jeu démarre seul, ne jamais presser une touche
   décrite comme reset/aide, et appliquer l'action de relance décrite après un écran figé sans joueur.
 - B. Coach au tour par tour : demander plusieurs coups par réponse et les jouer à la suite.
+
+### Bench 5 (lancé le 2026-12-11 ~17:35 UTC) : correction A « lire les contrôles » désactivée (A) / activée (B)
+- Code : `patches/rules_fix.py` (cellule ajoutée après `IMG_SIDE = 768`, avant « 6. Submit » ; interrupteur `RULES_FIX`).
+- Départ : pas de sondes à l'aveugle avant 15 s si les contrôles disent que le jeu démarre seul ; les touches liées
+  à reset / aide / pause / menu sont retirées des candidats de départ.
+- Relance : si les contrôles disent comment recommencer, on le fait quand le coach lit un écran de fin / menu et que
+  l'écran est figé 2 s (ou, pour une relance au clic, figé 6 s).
+- Testé en local sur des textes de contrôles réels (falling_down, glitched_15, jeux d'exemple) et avec un faux agent.
