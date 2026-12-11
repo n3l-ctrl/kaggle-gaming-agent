@@ -117,3 +117,11 @@ Résultat Bench 3 (4 h 45 de jeu) :
 - Tendance cohérente avec le Bench 2 (plus de réflexion = mieux), à confirmer avec un 2e run identique avant toute soumission.
 
 ### Bench 4 (lancé le 2026-12-11 ~11:00 UTC) : répétition du Bench 3 (2000 contre 3500)
+| Passage | A1 | B1 | B2 | A2 | A3 | B3 | B4 | A4 |
+|---|---|---|---|---|---|---|---|---|
+| Moyenne | 0,654 | 0,716 | 0,664 | 0,662 | 0,652 | 0,657 | 0,577 | 0,675 |
+
+- A (2000) 0,661 ; B (3500) 0,653 ; B-A = -0,007 (erreur type 0,033).
+- Bench 3 + Bench 4 (8 paires) : B-A = +0,012, erreur type 0,028 : aucun effet mesurable. On garde 2000, pas de soumission.
+- A est très stable sur 3 runs (0,657 / 0,660 / 0,661) : le banc mesure bien le niveau moyen.
+- Conclusion : le réglage de la réflexion du coach est épuisé (800 nuit un peu, au-delà de 2000 rien ne change).
