@@ -115,3 +115,5 @@ Résultat Bench 3 (4 h 45 de jeu) :
 - La moyenne de A est stable d'un run à l'autre (0,657 au Bench 2, 0,660 au Bench 3), mais les passages varient de 0,59 à 0,74.
 - Plus gros gains avec 3500 : pulse (0,56 → 0,98), reverse_ground_battle (0,49 → 0,75), bridge_the_gap (0,42 → 0,67) ; pertes : captain_katamov (0,78 → 0,42), lazer_car (0,77 → 0,54).
 - Tendance cohérente avec le Bench 2 (plus de réflexion = mieux), à confirmer avec un 2e run identique avant toute soumission.
+
+### Bench 4 (lancé le 2026-12-11 ~11:00 UTC) : répétition du Bench 3 (2000 contre 3500)
