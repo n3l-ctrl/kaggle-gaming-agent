@@ -130,3 +130,23 @@ Résultat Bench 3 (4 h 45 de jeu) :
 `run_diag` joue chaque jeu une fois et garde, par jeu, une capture tous les 10 coups, toutes les actions et la
 description du jeu dans /kaggle/working/diag/<jeu>/, plus une planche contact <jeu>.png.
 Jeux : falling_down, glitched_15, terraform, hyperspace, sopwith_back (Notebook version 5 « Diag 1 »).
+
+### Résultats du diagnostic (2 min par jeu)
+Scores : falling_down 0,00 ; glitched_15 0,25 ; terraform 0,05 ; hyperspace 0,11 ; sopwith_back 0,57.
+Chaque jeu reçoit dans `obs.info` une description et des contrôles en clair (ex. « The game starts at once »,
+« Space resets », « after GAME OVER click anywhere to restart »). L'agent ne s'en sert pas assez.
+
+1. **Étape de départ aveugle (~10 s, 50 coups)** : l'agent clique une grille de points et presse Space/Enter,
+   même quand les contrôles disent que le jeu démarre tout seul. Dans glitched_15, Space *réinitialise* le puzzle
+   (pressé aux coups 2 et 32) ; dans falling_down, cliquer fait sauter le héros.
+2. **Jeux au tour par tour : un coup toutes les ~20 s** : glitched_15 (taquin) passe les coups 108 à 537 (86 s
+   sur 120) presque sans rien faire : environ 100 « skip » puis un clic, en boucle. Chaque coup attend une réponse
+   du coach (~16 s avec 2000 jetons de réflexion).
+3. **Pas de relance après GAME OVER** : dans falling_down, le héros disparaît vers 20 s ; ensuite l'agent bouge la
+   souris et attend, mais ne clique presque jamais, alors que les contrôles disent « click anywhere to restart ».
+4. **hyperspace** : clics en rafale (chaque clic change d'espace), donc un comportement presque aléatoire.
+
+Pistes de correction de fond, par ordre coût/gain :
+- A. Lire `info['controls']` : sauter l'étape de départ si le jeu démarre seul, ne jamais presser une touche
+  décrite comme reset/aide, et appliquer l'action de relance décrite après un écran figé sans joueur.
+- B. Coach au tour par tour : demander plusieurs coups par réponse et les jouer à la suite.
