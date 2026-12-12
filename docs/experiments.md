@@ -206,3 +206,19 @@ et que l'acteur réagit lentement. Un petit programme Python, écrit par le coac
 (positions d'objets, couleurs, score), peut jouer toutes les 200 ms sans attendre le modèle.
 Le coach le corrige ensuite toutes les ~15 s, et on garde le meilleur contrôleur selon le score affiché.
 C'est un changement de structure, pas un réglage. On le testera sur le banc avant toute soumission.
+
+## Bench 7 (12-12) : protections du contrôleur (ctl_fix) sans / avec
+
+- Sans 0,647 ; avec 0,663 ; B-A = +0,016, erreur type 0,020 (4 paires, écarts par passe 0,003 / 0,054 / -0,035 / 0,042).
+  Légèrement positif mais dans le bruit.
+- Statistiques du contrôleur (ctl_report, 120 parties) :
+  - Le contrôleur écrit par le coach joue déjà beaucoup : souvent 70 à 95 % du temps dans les jeux d'action.
+  - **Aucun arrêt pour « scene change »** sur les 120 parties : la relance après un flash ne s'est donc jamais déclenchée.
+    Les arrêts viennent surtout de « frozen screen » (écran figé 1,6 s) et « the coach said none ».
+  - Le coach n'a utilisé « restore » qu'une fois.
+  - Conclusion : ce banc a surtout mesuré du bruit. Le défaut visé n'existe pas sur ces jeux.
+- Le même jeu passe d'une passe à l'autre de 0 % à 90 % de contrôleur, et son score varie énormément
+  (captain_katamov 0,03 à 1,00 ; terraform 0,00 à 0,66). Ce hasard pèse plus que tous nos correctifs.
+- Avec / sans contrôleur actif (≥ 30 % du temps) : terraform 0,54 / 0,13, lovely_drive 0,70 / 0,54, starship_toggle 0,81 / 0,50,
+  mais lazer_car 0,67 / 1,00 et pulse 0,86 / 1,00. Pas de règle simple.
+- Jeux faibles où se trouve la marge : falling_down 0,16, glitched_15 0,19, captain_katamov 0,48, reverse_ground_battle 0,49.
