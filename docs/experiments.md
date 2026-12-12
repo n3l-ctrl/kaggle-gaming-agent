@@ -177,3 +177,32 @@ Pistes de correction de fond, par ordre coût/gain :
 - Le jeu visé progresse nettement (glitched_15 0,06 → 0,50 ; terraform 0,18 → 0,38), mais d'autres baissent
   (super_section 0,99 → 0,50 ; reverse_ground_battle 0,66 → 0,38) : bruit ou effet de bord du prompt.
 - Bilan des Benchs 2 à 6 : aucun réglage ni correctif ciblé ne déplace la moyenne de plus que le bruit (≈ 0,03-0,05).
+
+## Étude des meilleures équipes (12-12)
+
+Sources : classement public, liste des notebooks publics triés par score, discussions 766900, 765426, 764170.
+
+- Classement public : 1er 0,588 (45 soumissions), puis 0,505, 0,494, 0,490, 0,484. Du 15e au 50e rang : 0,42 à 0,44.
+- Tous les notebooks publics plafonnent entre 0,39 et 0,43, et tous reprennent la même base (coach + acteur Qwen).
+  Un notebook public montre que le même code obtient entre 0,332 et 0,409 selon les soumissions.
+  Une autre équipe a soumis deux fois le même code : 0,406 puis 0,371.
+  Notre 0,370 est donc dans la fourchette normale de la base. Le 0,429 de la base est un bon tirage.
+- Comme le classement garde la meilleure soumission, beaucoup des scores autour de 0,43 viennent de la chance.
+- Discussion 766900 (Alice Huang, maintenant 11e à 0,452) :
+  - Au-delà de 0,36, le frein principal n'est pas le manque de règles par jeu. C'est l'instabilité de la boucle de contrôle.
+  - Leur pile : acteur rapide + coach qui réfléchit + « contrôleur pixel à 20 Hz » écrit par le coach.
+    Le coach génère du code de contrôle, qui joue seul à 20 Hz.
+  - Ils tiennent un registre des performances de chaque contrôleur généré, et reviennent au meilleur si le nouveau stagne.
+  - Un budget de réflexion plus bas (1500) a coupé le code des contrôleurs et fait baisser le score (0,374).
+    Ils gardent au moins 2400 jetons pour la découverte et 1200 en croisière.
+  - Ils valident chaque changement sur des parties appariées avant de soumettre, comme notre banc.
+- Lumine2 (modèle entraîné sur des actions humaines) : résultats décevants sans réentraînement, selon plusieurs participants.
+- L'organisateur rappelle qu'un humain qui n'a pas lu les règles joue bien en 10 min : l'adaptation en ligne est le cœur de l'épreuve.
+
+### Piste retenue : un contrôleur écrit par le coach
+
+Notre diagnostic (Diag 1) montrait que le mode tour par tour ne joue qu'environ 1 coup toutes les 20 s,
+et que l'acteur réagit lentement. Un petit programme Python, écrit par le coach à partir de ce qu'il voit
+(positions d'objets, couleurs, score), peut jouer toutes les 200 ms sans attendre le modèle.
+Le coach le corrige ensuite toutes les ~15 s, et on garde le meilleur contrôleur selon le score affiché.
+C'est un changement de structure, pas un réglage. On le testera sur le banc avant toute soumission.
