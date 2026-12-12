@@ -169,3 +169,11 @@ Pistes de correction de fond, par ordre coût/gain :
 
 ### Bench 6 (lancé le 2026-12-11 ~23:15 UTC) : correction B « enchaîner 3 à 8 coups au tour par tour » off (A) / on (B)
 - Code : `patches/turns_fix.py` (cellule après celle de la correction A ; RULES_FIX = False dans les deux variantes).
+| Passage | A1 | B1 | B2 | A2 | A3 | B3 | B4 | A4 |
+|---|---|---|---|---|---|---|---|---|
+| Moyenne | 0,702 | 0,625 | 0,552 | 0,657 | 0,644 | 0,772 | 0,659 | 0,716 |
+
+- Sans 0,680 ; avec 0,652 ; B-A = -0,028, erreur type 0,053 : pas concluant.
+- Le jeu visé progresse nettement (glitched_15 0,06 → 0,50 ; terraform 0,18 → 0,38), mais d'autres baissent
+  (super_section 0,99 → 0,50 ; reverse_ground_battle 0,66 → 0,38) : bruit ou effet de bord du prompt.
+- Bilan des Benchs 2 à 6 : aucun réglage ni correctif ciblé ne déplace la moyenne de plus que le bruit (≈ 0,03-0,05).
