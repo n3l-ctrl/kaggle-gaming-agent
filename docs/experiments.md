@@ -222,3 +222,25 @@ C'est un changement de structure, pas un réglage. On le testera sur le banc ava
 - Avec / sans contrôleur actif (≥ 30 % du temps) : terraform 0,54 / 0,13, lovely_drive 0,70 / 0,54, starship_toggle 0,81 / 0,50,
   mais lazer_car 0,67 / 1,00 et pulse 0,86 / 1,00. Pas de règle simple.
 - Jeux faibles où se trouve la marge : falling_down 0,16, glitched_15 0,19, captain_katamov 0,48, reverse_ground_battle 0,49.
+
+## Diag 2 (12-12) : bonnes et mauvaises parties de captain_katamov et terraform (4 fois chacun, 2 min)
+
+Scores : captain_katamov 0,03 / 1,00 / 0,34 / 0,44 ; terraform 0,46 / 0,46 / 0,27 / 0,25.
+Sorties : /kaggle/working/diag2/<jeu>_<n>/ (coach.txt = notes, journal du coach et événements du contrôleur).
+
+- captain_katamov 0,03 : le coach a perdu ~50 s à chercher la touche pour relancer après GAME OVER
+  (il croyait que Space et Enter ne marchaient pas ; les règles disent « attendre une seconde puis n'importe quelle touche »).
+  Le joueur meurt ensuite à répétition (il fonce sur le virus). Aucun contrôleur.
+- captain_katamov 1,00 : un contrôleur « va vers les blobs rouges et bombarde » a atteint 3200 points vers 57 s,
+  puis la partie s'est effondrée (fin à 100). Le score retenu est donc le **meilleur score atteint**, pas le score final.
+- terraform 0,46 : le coach trouve vite la bonne idée (faire tourner la planète par longues poussées gauche / droite)
+  et l'habitabilité monte régulièrement (36 % à la fin). Il note que les alertes « l'action n'a rien changé » sont fausses.
+- terraform 0,25 : un clic sur « Restart » a remis la partie à zéro et rouvert le menu de difficulté.
+  Surtout, ses contrôleurs ont été arrêtés pour « frozen screen » après 1,8 s (9 appels) : la planète qui tourne
+  change trop peu de pixels pour notre détecteur d'écran figé.
+
+Conclusions :
+1. Sur 2 min, le temps pour comprendre le jeu domine. Sur les vraies parties de 10 min, il pèse moins.
+2. Une action destructrice (Restart) peut effacer des minutes de progrès.
+3. L'arrêt « frozen screen » (8 appels sans changement, soit 1,6 s) coupe les contrôleurs dans les jeux lents.
+   C'était déjà la première cause d'arrêt dans le Bench 7. Piste suivante : n'arrêter qu'après ~5 s d'écran figé.
