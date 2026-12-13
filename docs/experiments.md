@@ -16,7 +16,7 @@ Moyenne sur les 12 jeux cachés ≈ (16 × score − 4) / 12. Le classement fina
 | 2026-12-08 | B, 2e lecture | — | 0,367 | 0,156 |
 | 2026-12-09 | C : coach 800 jetons (base B) | `COACH_THINK` 2000 → 800 | 0,368 | 0,157 |
 | 2026-12-09 | C, 2e lecture | — | 0,350 | 0,133 |
-| 2026-12-13 | D : arrêt « écran figé » après 5 s (base B) | `CTL_STILL` 8 → 25 (Bench 8 : +0,054 ± 0,038) | en attente | — |
+| 2026-12-13 | D : arrêt « écran figé » après 5 s (base B) | `CTL_STILL` 8 → 25 (Bench 8 : +0,054 ± 0,038) | **0,343** | Plus bas que B (0,367 / 0,367) de −0,024, dans le bruit (±0,03). Le gain du banc (+0,054) ne se retrouve pas sur le classement. |
 
 ## A : coach glouton
 Hypothèse : le même code a donné 0,350, 0,399 et 0,415. Le coach, qui pilote seul les jeux au tour par tour
