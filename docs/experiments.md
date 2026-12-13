@@ -244,3 +244,13 @@ Conclusions :
 2. Une action destructrice (Restart) peut effacer des minutes de progrès.
 3. L'arrêt « frozen screen » (8 appels sans changement, soit 1,6 s) coupe les contrôleurs dans les jeux lents.
    C'était déjà la première cause d'arrêt dans le Bench 7. Piste suivante : n'arrêter qu'après ~5 s d'écran figé.
+
+## Bench 8 (12-12/13) : arrêt « frozen screen » après 1,6 s (CTL_STILL=8) ou 5 s (CTL_STILL=25)
+
+- A (1,6 s) 0,592 ; B (5 s) 0,646 ; B-A = +0,054, erreur type 0,038 (écarts par passe -0,038 / 0,125 / 0,021 / 0,108).
+  Prometteur mais pas concluant (1,4 erreur type).
+- Arrêts « frozen screen » : 42 (A) contre 21 (B) sur 60 parties chacun ; part du contrôleur 56 % contre 57 %.
+  La correction fait bien ce qu'elle doit.
+- Attention : A est anormalement bas cette fois (0,592 contre ~0,65 dans les Benchs 2-7 ; A2 a un 0 sur super_section,
+  A4 0,53). B (0,646) est au niveau habituel de la base. Une partie de l'écart vient sans doute du hasard.
+- Décision proposée : répéter le banc avant d'adopter.
