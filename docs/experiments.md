@@ -255,3 +255,21 @@ Conclusions :
 - Attention : A est anormalement bas cette fois (0,592 contre ~0,65 dans les Benchs 2-7 ; A2 a un 0 sur super_section,
   A4 0,53). B (0,646) est au niveau habituel de la base. Une partie de l'écart vient sans doute du hasard.
 - Décision proposée : répéter le banc avant d'adopter.
+
+## Bench 9 (13-14/12) : correctif « relance » (restart_fix) sans (A) / avec (B), CTL_STILL=25 dans les deux
+
+- Code : `patches/restart_fix.py` (cellule après ctl_fix ; interrupteur `restart_fix(on)`).
+  1. Consigne au coach : réessayer la touche de relance (beaucoup de jeux ignorent les touches 1-2 s après GAME OVER),
+     ne jamais cliquer Restart / Reset / New game / Menu pendant une partie.
+  2. Sondes de relance : quand le coach lit un écran de fin / menu depuis 2,5 s, une touche toutes les 1,2 s
+     (touche des contrôles, Space, Enter, clic au centre, r, ...), au plus 10 par lecture.
+  3. L'acteur ne voit plus les phrases du coach sur restart / reset / new game tant que la partie tourne.
+| Passage | A1 | B1 | B2 | A2 | A3 | B3 | B4 | A4 |
+|---|---|---|---|---|---|---|---|---|
+| Moyenne | 0,666 | 0,584 | 0,546 | 0,643 | 0,640 | 0,651 | 0,638 | 0,574 |
+
+- Sans 0,631 ; avec 0,605 ; B-A = -0,026, erreur type 0,038 (écarts par passe -0,082 / -0,097 / 0,011 / 0,064) : pas de gain.
+- Jeux visés : captain_katamov 0,45 → 0,35 ; terraform 0,31 → 0,22 ; falling_down 0,27 → 0,18. Aucun ne progresse.
+- 374 sondes envoyées, seulement 4 relances détectées : les sondes partent surtout sur des menus ou des lectures
+  périmées du coach, sans effet utile (et elles remplacent des coups de l'acteur).
+- Décision : on n'adopte pas restart_fix, pas de soumission.
