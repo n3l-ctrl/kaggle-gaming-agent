@@ -6,6 +6,14 @@ from PIL import Image
 
 
 COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)
+# Coach sampling. Upstream: temperature 0.6 / top_p 0.95 / top_k 20 (Qwen's thinking-mode defaults).
+# Experiment A (our repo): greedy, so the same screen gets the same advice on every run. The coach alone
+# decides turn-based games and writes the controllers, so its sampling is a large share of the run-to-run
+# spread (identical upstream code read 0.350, 0.399 and 0.415 on the public board). Set to
+# COACH_SAMPLED to go back to upstream.
+COACH_SAMPLED = dict(temperature=0.6, top_p=0.95, top_k=20)
+COACH_GREEDY = dict(temperature=0.0, top_p=1.0, top_k=1)
+COACH_SAMPLING = COACH_GREEDY
 COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}
 
 
@@ -83,7 +91,7 @@ class FlashNextBackend:
 
     def _think_plan(self, body, prefill, max_new):
         t0 = time.time()
-        tb = dict(body, temperature=0.6, top_p=0.95, top_k=20, max_tokens=COACH_THINK + int(max_new),
+        tb = dict(body, **COACH_SAMPLING, max_tokens=COACH_THINK + int(max_new),
                   chat_template_kwargs={'enable_thinking': True})
         ch = self._post(tb, 150)
         msg = ch.get('message') or {}
@@ -116,7 +124,7 @@ class FlashNextBackend:
         user = {'role': 'user', 'content': [{'type': 'image_url', 'image_url': {'url': self._data_url(im)}}
                                             for im in images] + [{'type': 'text', 'text': text}]}
         body = {'model': self.model, 'messages': [{'role': 'system', 'content': system}] + convo.messages + [user],
-                'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'max_tokens': COACH_THINK + int(max_new),
+                **COACH_SAMPLING, 'max_tokens': COACH_THINK + int(max_new),
                 'skip_special_tokens': True,
                 'chat_template_kwargs': {'enable_thinking': True, 'preserve_thinking': True}}
         global CONVO_THINK_IN_CONTENT
